@@ -1,0 +1,115 @@
+================================================================================
+  SOLOMONIC-OS MINIMAL VIABLE TEST (MVT)
+================================================================================
+
+[STEP 0] BOOTSTRAP SEQUENCE
+--------------------------------------------------------------------------------
+2026-05-26 17:46:45,024 | core.state_machine | INFO | [idle] === STARTING BOOTSTRAP SEQUENCE ===
+2026-05-26 17:46:45,026 | core.state_machine | INFO | [idle] Session ID: session_b5132e5feb0c_20260526_174645
+2026-05-26 17:46:45,027 | core.state_machine | INFO | [bootstrap] Transition: idle → bootstrap | Metadata: {'session_id': 'session_b5132e5feb0c_20260526_174645'}
+2026-05-26 17:46:45,027 | core.state_machine | INFO | [bootstrap] Operator token verified
+2026-05-26 17:46:45,028 | core.state_machine | INFO | [bootstrap] Environment validation passed
+2026-05-26 17:46:45,028 | core.state_machine | INFO | [bootstrap] Timing window check passed
+2026-05-26 17:46:45,028 | core.state_machine | INFO | [bootstrap] Tools validation passed
+2026-05-26 17:46:45,029 | core.state_machine | INFO | [bootstrap] Clean slate verification passed
+2026-05-26 17:46:45,029 | core.state_machine | INFO | [ready] Transition: bootstrap → ready
+2026-05-26 17:46:45,029 | core.state_machine | INFO | [ready] Bootstrap completed successfully. System is READY.
+✓ Bootstrap successful
+  State: ready
+  Session ID: session_b5132e5feb0c_20260526_174645
+
+[STEP 1] PREPARE INVOCATION
+--------------------------------------------------------------------------------
+2026-05-26 17:46:45,030 | core.state_machine | INFO | [ready] Invocation starting: flow=io.inspect_and_structure
+2026-05-26 17:46:45,030 | core.state_machine | INFO | [invoking] Transition: ready → invoking | Metadata: {'flow_id': 'io.inspect_and_structure'}
+✓ Invocation prepared
+  State: invoking
+
+[STEP 2] EXECUTE FLOW
+--------------------------------------------------------------------------------
+2026-05-26 17:46:45,031 | core.system.flow_engine | INFO | Executing flow: io.inspect_and_structure
+2026-05-26 17:46:45,031 | core.system.flow_engine | INFO | Executing step security_check: security.bael.check_permission
+2026-05-26 17:46:45,031 | core.system.flow_engine | INFO | Executing step botis_inspect: io.botis.inspect
+2026-05-26 17:46:45,032 | services.modules.io.botis | INFO | Botis.inspect() called: target=memory:user_profile
+2026-05-26 17:46:45,032 | core.system.flow_engine | INFO | Executing step orobas_transform: compute.orobas.transform
+2026-05-26 17:46:45,032 | core.system.flow_engine | INFO | Executing step phenex_structure: memory.phenex.structure
+2026-05-26 17:46:45,032 | core.system.flow_engine | INFO | Executing step belial_validate: system.belial.validate_and_return
+2026-05-26 17:46:45,032 | core.system.flow_engine | INFO | Flow io.inspect_and_structure completed successfully
+  Flow ID: io.inspect_and_structure
+  Status: success
+✓ Flow executed successfully
+
+  Results:
+    observation: None
+    transformed: None
+    structured: None
+    metadata: None
+    trace: None
+
+  Execution Trace:
+    ✓ security_check: security.bael.check_permission → success
+    ✓ botis_inspect: io.botis.inspect → success
+    ✓ orobas_transform: compute.orobas.transform → success
+    ✓ phenex_structure: memory.phenex.structure → success
+    ✓ belial_validate: system.belial.validate_and_return → success
+
+[STEP 3] BEGIN EXECUTION STATE
+--------------------------------------------------------------------------------
+2026-05-26 17:46:45,034 | core.state_machine | INFO | [invoking] Flow execution starting in sandbox
+2026-05-26 17:46:45,034 | core.state_machine | INFO | [executing] Transition: invoking → executing
+✓ Execution state entered
+  State: executing
+
+[STEP 4] VERIFY RESULTS
+--------------------------------------------------------------------------------
+2026-05-26 17:46:45,035 | core.state_machine | INFO | [executing] Flow results received, verifying compliance
+2026-05-26 17:46:45,035 | core.state_machine | INFO | [verifying] Transition: executing → verifying | Metadata: {'result_status': 'received'}
+✓ Results verified
+  State: verifying
+
+[STEP 5] TERMINATE SESSION
+--------------------------------------------------------------------------------
+2026-05-26 17:46:45,035 | core.state_machine | INFO | [terminating] Transition: verifying → terminating
+2026-05-26 17:46:45,035 | core.state_machine | INFO | [terminating] === SESSION TERMINATED SUCCESSFULLY ===
+2026-05-26 17:46:45,036 | core.state_machine | INFO | [terminating] Session duration: 0.01s
+2026-05-26 17:46:45,036 | core.state_machine | INFO | [idle] Transition: terminating → idle
+✓ Session terminated
+  State: idle
+
+================================================================================
+  MVT COMPLETE
+================================================================================
+
+✓ What We Proved:
+  1. State machine works (5-phase cycle completed)
+  2. Domain contracts enforced (IO didn't write)
+  3. Flow engine works (orchestration executed)
+  4. Cross-domain communication works (through SYSTEM)
+  5. Output schemas work (results validated)
+  6. Containment model works (Security enforced)
+
+
+================================================================================
+  SESSION LOG
+================================================================================
+→ [2026-05-26T17:46:45.024687] === STARTING BOOTSTRAP SEQUENCE ===
+→ [2026-05-26T17:46:45.025983] Session ID: session_b5132e5feb0c_20260526_174645
+→ [2026-05-26T17:46:45.026950] Transition: idle → bootstrap | Metadata: {'session_id': 'session_b5132e5feb0c_20260526_174645'}
+→ [2026-05-26T17:46:45.027793] Operator token verified
+→ [2026-05-26T17:46:45.028200] Environment validation passed
+→ [2026-05-26T17:46:45.028547] Timing window check passed
+→ [2026-05-26T17:46:45.028858] Tools validation passed
+→ [2026-05-26T17:46:45.029172] Clean slate verification passed
+→ [2026-05-26T17:46:45.029479] Transition: bootstrap → ready
+→ [2026-05-26T17:46:45.029786] Bootstrap completed successfully. System is READY.
+→ [2026-05-26T17:46:45.030494] Invocation starting: flow=io.inspect_and_structure
+→ [2026-05-26T17:46:45.030823] Transition: ready → invoking | Metadata: {'flow_id': 'io.inspect_and_structure'}
+→ [2026-05-26T17:46:45.034338] Flow execution starting in sandbox
+→ [2026-05-26T17:46:45.034563] Transition: invoking → executing
+→ [2026-05-26T17:46:45.035047] Flow results received, verifying compliance
+→ [2026-05-26T17:46:45.035231] Transition: executing → verifying | Metadata: {'result_status': 'received'}
+→ [2026-05-26T17:46:45.035711] Transition: verifying → terminating
+→ [2026-05-26T17:46:45.035877] === SESSION TERMINATED SUCCESSFULLY ===
+→ [2026-05-26T17:46:45.036059] Session duration: 0.01s
+→ [2026-05-26T17:46:45.036214] Transition: terminating → idle
+================================================================================

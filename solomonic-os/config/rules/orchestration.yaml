@@ -1,0 +1,115 @@
+# Solomonic-OS Orchestration Rules
+# These are the pre-declared flows that SYSTEM can execute
+# No runtime invention. All flows are static, auditable, and validated.
+
+version: "1.0"
+description: "Inter-domain orchestration flows for Solomonic-OS"
+
+flows:
+  
+  # MINIMAL VIABLE TEST CASE: Inspect - Transform - Structure - Commit
+  io.inspect_and_structure:
+    description: "Botis inspects a target, Orobas transforms it, Phenex structures and stores it"
+    steps:
+      
+      - id: security_check
+        call: security.bael.check_permission
+        input:
+          subject: "operator"
+          action: "inspect"
+          resource: "$.payload.target"
+        on_failure:
+          - error: "Permission denied"
+      
+      - id: botis_inspect
+        call: io.botis.inspect
+        input:
+          target_id: "$.payload.target"
+          query: "$.payload.query"
+          context: "$.context"
+      
+      - id: orobas_transform
+        call: compute.orobas.transform
+        input:
+          input_data: "$.botis_inspect.output.observation"
+          transform_spec: "$.payload.transform_spec"
+          constraints: "integrity_required=true"
+      
+      - id: phenex_structure
+        call: memory.phenex.structure
+        input:
+          raw_data: "$.orobas_transform.output.output_data"
+          schema_id: "$.payload.schema_id"
+          key: "$.payload.storage_key"
+          context: "$.context"
+      
+      - id: belial_validate
+        call: system.belial.validate_and_return
+        input:
+          flow_id: "io.inspect_and_structure"
+          results:
+            observation: "$.botis_inspect.output.observation"
+            transformed: "$.orobas_transform.output.output_data"
+            structured: "$.phenex_structure.output.structured_data"
+            metadata: "$.botis_inspect.output.metadata"
+          trace: "$.execution_trace"
+    
+    output_schema:
+      observation: "object"
+      transformed: "object"
+      structured: "object"
+      metadata: "object"
+      trace: "array"
+    
+    on_failure:
+      - call: security.log_violation
+        input:
+          event: "flow_failure"
+          flow_id: "io.inspect_and_structure"
+          error: "$.last_error"
+      - error: "Flow terminated with error"
+
+# BOOTSTRAP FLOW (future use)
+bootstrap.prepare_system:
+  description: "Operator preparation, environment validation, tools consecration"
+  steps:
+    - id: validate_operator
+      call: security.bael.validate_operator_token
+      input:
+        token: "$.context.operator_token"
+    
+    - id: check_environment
+      call: io.botis.check_environment_clean
+      input:
+        checks: ["filesystem", "memory", "sessions"]
+    
+    - id: validate_tools
+      call: security.bael.validate_tools
+      input:
+        tools: ["seals", "pentacles", "instruments"]
+  
+  output_schema:
+    operator_valid: "boolean"
+    environment_clean: "boolean"
+    tools_ready: "boolean"
+
+# ERROR RECOVERY FLOW (future use)
+system.error_recovery:
+  description: "Clean shutdown and reset on critical failure"
+  steps:
+    - id: log_error
+      call: security.log_critical
+      input:
+        error_context: "$.error"
+    
+    - id: cleanup_memory
+      call: memory.phenex.rollback_transaction
+      input:
+        session_id: "$.context.session_id"
+    
+    - id: reset_state
+      call: system.reset_to_idle
+  
+  output_schema:
+    cleanup_status: "string"
+    reset_status: "string"

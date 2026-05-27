@@ -22,6 +22,9 @@ python main.py
 
 Expected output: Full 5-phase cycle with all daemons executing successfully.
 
+### Expected Output When You Run It
+See [MVT_OUTPUT.txt](MVT_OUTPUT.txt) for a complete example run. Your output should match this when everything is working correctly.
+
 ---
 
 ## Architecture Overview
@@ -127,11 +130,11 @@ All inter-domain communication goes through SYSTEM:
 
 ```
 Daemon A ──REQUEST──> SYSTEM ──ROUTE──> Daemon B
-                        ↓
-                   [Validate]
-                   [Log]
-                   [Enforce]
-                        ↓
+                         ↓
+                    [Validate]
+                    [Log]
+                    [Enforce]
+                         ↓
 Daemon A <──RESPONSE── SYSTEM <──RETURN── Daemon B
 ```
 
